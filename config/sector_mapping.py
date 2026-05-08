@@ -1,0 +1,163 @@
+"""Sector classifications, colors, and revenue type overrides."""
+
+SECTOR_MAPPING = {
+    # Payments
+    "PhonePe": "Payments",
+    "Razorpay": "Payments",
+    "Pine Labs": "Payments",
+    "Juspay": "Payments",
+    "CRED": "Payments",
+    "BharatPe": "Payments",
+    "Paytm": "Payments",
+    "Stripe": "Payments",
+    "Checkout.com": "Payments",
+    "Rapyd": "Payments",
+    "Adyen": "Payments",
+    "PayPal": "Payments",
+    "Block": "Payments",
+
+    # Lending
+    "KreditBee": "Lending",
+    "Fibe": "Lending",
+    "Flexiloans": "Lending",
+    "Snapmint": "Lending",
+    "Bajaj Finance": "Lending",
+    "Poonawalla Fincorp": "Lending",
+    "Home First Finance": "Lending",
+    "Affirm": "Lending",
+    "SoFi": "Lending",
+    "Upstart": "Lending",
+
+    # Wealthtech
+    "Groww": "Wealthtech",
+    "Zerodha": "Wealthtech",
+    "Stablemoney": "Wealthtech",
+    "Angel One": "Wealthtech",
+    "5paisa Capital": "Wealthtech",
+    "Robinhood": "Wealthtech",
+    "Futu Holdings": "Wealthtech",
+
+    # Neobanking
+    "Slice": "Neobanking",
+    "Jupiter": "Neobanking",
+    "PB Fintech": "Neobanking",
+    "Revolut": "Neobanking",
+    "Klarna": "Neobanking",
+    "KakaoBank": "Neobanking",
+    "Monzo": "Neobanking",
+    "Bunq": "Neobanking",
+    "Nubank": "Neobanking",
+    "Chime": "Neobanking",
+
+    # Infrastructure
+    "Perfios": "Infrastructure",
+    "Zeta": "Infrastructure",
+    "Plaid": "Infrastructure",
+    "Finbox": "Infrastructure",
+    "Tink": "Infrastructure",
+    "nCino": "Infrastructure",
+    "Q2 Holdings": "Infrastructure",
+
+    # Crossborder
+    "Xflow": "Crossborder",
+    "Skydo": "Crossborder",
+    "Wise": "Crossborder",
+    "Airwallex": "Crossborder",
+    "Payoneer": "Crossborder",
+}
+
+SECTOR_COLORS = {
+    "Payments": "#2196F3",
+    "Lending": "#7E57C2",
+    "Wealthtech": "#4CAF50",
+    "Neobanking": "#00897B",
+    "Infrastructure": "#FF9800",
+    "Crossborder": "#26C6DA",
+}
+
+# Revenue type overrides where notes/sources are ambiguous
+REVENUE_TYPE_OVERRIDES = {
+    ("Stripe", 2022): "Net",
+    ("Stripe", 2023): "Net",
+    ("Stripe", 2024): "Net",
+    ("Stripe", 2025): "Net",
+    ("Adyen", 2022): "Net",
+    ("Adyen", 2023): "Net",
+    ("Adyen", 2024): "Net",
+    ("Adyen", 2025): "Net",
+    ("Checkout.com", 2022): "Net",
+    ("Checkout.com", 2023): "Net",
+    ("Checkout.com", 2024): "Net",
+    ("Checkout.com", 2025): "Net",
+    ("Klarna", 2022): "Net",
+    ("Klarna", 2023): "Net",
+    ("Klarna", 2024): "Net",
+    ("Klarna", 2025): "Net",
+    ("Zerodha", 2022): "Operating",
+    ("Zerodha", 2023): "Operating",
+    ("Zerodha", 2024): "Operating",
+    ("Zerodha", 2025): "Operating",
+    ("Wise", 2024): "Net",
+    ("Wise", 2025): "Net",
+}
+
+# (company) -> {"status": "Public"/"Private"/"Acquired", "year": YYYY or None, "acquirer": "Name" or None}
+STATUS_MAPPING = {
+    # India — Public
+    "Pine Labs": {"status": "Public", "year": 2025, "acquirer": None},
+    "Groww": {"status": "Public", "year": 2025, "acquirer": None},
+    "Paytm": {"status": "Public", "year": 2021, "acquirer": None},
+    "Bajaj Finance": {"status": "Public", "year": 1994, "acquirer": None},
+    "Poonawalla Fincorp": {"status": "Public", "year": 2007, "acquirer": None},
+    "Home First Finance": {"status": "Public", "year": 2021, "acquirer": None},
+    "Angel One": {"status": "Public", "year": 2020, "acquirer": None},
+    "5paisa Capital": {"status": "Public", "year": 2017, "acquirer": None},
+    "PB Fintech": {"status": "Public", "year": 2021, "acquirer": None},
+    # India — Private
+    "PhonePe": {"status": "Private", "year": None, "acquirer": None},
+    "Razorpay": {"status": "Private", "year": None, "acquirer": None},
+    "Juspay": {"status": "Private", "year": None, "acquirer": None},
+    "CRED": {"status": "Private", "year": None, "acquirer": None},
+    "BharatPe": {"status": "Private", "year": None, "acquirer": None},
+    "KreditBee": {"status": "Private", "year": None, "acquirer": None},
+    "Fibe": {"status": "Private", "year": None, "acquirer": None},
+    "Flexiloans": {"status": "Private", "year": None, "acquirer": None},
+    "Snapmint": {"status": "Private", "year": None, "acquirer": None},
+    "Zerodha": {"status": "Private", "year": None, "acquirer": None},
+    "Stablemoney": {"status": "Private", "year": None, "acquirer": None},
+    "Slice": {"status": "Private", "year": None, "acquirer": None},
+    "Jupiter": {"status": "Private", "year": None, "acquirer": None},
+    "Perfios": {"status": "Private", "year": None, "acquirer": None},
+    "Zeta": {"status": "Private", "year": None, "acquirer": None},
+    "Finbox": {"status": "Private", "year": None, "acquirer": None},
+    "Xflow": {"status": "Private", "year": None, "acquirer": None},
+    "Skydo": {"status": "Private", "year": None, "acquirer": None},
+    # Global — Public (already listed before tracking period)
+    "Adyen": {"status": "Public", "year": 2018, "acquirer": None},
+    "Affirm": {"status": "Public", "year": 2021, "acquirer": None},
+    "SoFi": {"status": "Public", "year": 2021, "acquirer": None},
+    "Upstart": {"status": "Public", "year": 2020, "acquirer": None},
+    "Robinhood": {"status": "Public", "year": 2021, "acquirer": None},
+    "Nubank": {"status": "Public", "year": 2021, "acquirer": None},
+    "KakaoBank": {"status": "Public", "year": 2021, "acquirer": None},
+    "Wise": {"status": "Public", "year": 2021, "acquirer": None},
+    "Payoneer": {"status": "Public", "year": 2021, "acquirer": None},
+    "Klarna": {"status": "Public", "year": 2025, "acquirer": None},
+    "Chime": {"status": "Public", "year": 2025, "acquirer": None},
+    "PayPal": {"status": "Public", "year": 2015, "acquirer": None},
+    "Block": {"status": "Public", "year": 2015, "acquirer": None},
+    "Futu Holdings": {"status": "Public", "year": 2019, "acquirer": None},
+    "nCino": {"status": "Public", "year": 2020, "acquirer": None},
+    "Q2 Holdings": {"status": "Public", "year": 2014, "acquirer": None},
+    # Global — Acquired
+    "Tink": {"status": "Acquired", "year": 2022, "acquirer": "Visa"},
+    # Global — Private
+    "Stripe": {"status": "Private", "year": None, "acquirer": None},
+    "Checkout.com": {"status": "Private", "year": None, "acquirer": None},
+    "Revolut": {"status": "Private", "year": None, "acquirer": None},
+    "Plaid": {"status": "Private", "year": None, "acquirer": None},
+    "Rapyd": {"status": "Private", "year": None, "acquirer": None},
+    "Monzo": {"status": "Private", "year": None, "acquirer": None},
+    "Bunq": {"status": "Private", "year": None, "acquirer": None},
+    "Airwallex": {"status": "Private", "year": None, "acquirer": None},
+}

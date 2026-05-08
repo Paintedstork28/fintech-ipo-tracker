@@ -1,0 +1,72 @@
+PROJECT SUMMARY: Fintech IPO Tracker
+======================================
+
+1. PROJECT CONCEPT
+-------------------
+A historical and quarterly tracker of fintech company valuations, revenues, and revenue multiples — covering 14 Indian private fintechs and 7 global fintechs. Used for LinkedIn content, investment analysis, and market trend monitoring. Tracks valuation trajectories from 2022 to present.
+
+2. HOW IT WAS BUILT
+--------------------
+Tech stack:
+- CSV files for data storage (structured, easy to analyze)
+- Skill file (fintech-ipo-research.md) defines methodology, companies, and approved sources
+- Research conducted via web searches of reputed financial publications
+
+Architecture:
+- Historical CSV snapshots split by region (India / Global)
+- Research log documenting methodology, findings, and data gaps
+- Designed for quarterly updates with new snapshot files
+
+3. DATABASE STRUCTURE
+---------------------
+CSV files with these columns:
+- company, country, status, year, valuation_usd_bn, funding_round, revenue_usd_mn, profitable, source, notes
+
+Two main files:
+- india-private-fintechs-historical.csv (14 companies × 5 years = 70 rows)
+- global-private-fintechs-historical.csv (7 companies × 5 years = 35 rows)
+
+4. DATA SOURCES
+---------------
+- TechCrunch, Bloomberg, Reuters, Financial Times
+- Inc42, Entrackr, Business Standard, Economic Times, Mint
+- Tracxn, Crunchbase, CBInsights, Sacra, PitchBook, Getlatka
+- Company press releases and investor relations pages
+- MCA ROC filings (India) via Tofler/Tracxn
+- SEC filings (US) for public companies
+
+5. APIs & COSTS
+----------------
+- Google News RSS — free, no API key, no limits. Used for Updates tab (fintech news via RSS feed parsing).
+- All valuation/revenue data manually researched from public sources.
+Total cost: $0
+
+6. DATA REFRESH
+---------------
+- Quarterly snapshots (Q1 Apr, Q2 Jul, Q3 Oct, Q4 Jan)
+- Manual research and update each quarter
+- Historical data (2022-2025) collected once; only current year updated quarterly
+
+7. DEPLOYMENT
+-------------
+- Stored locally at ~/Desktop/claude-projects/fintech-ipo-tracker/
+- Not deployed online (data files only)
+- Future: LinkedIn animation HTML file deployable on GitHub Pages
+
+8. WHAT IT CAN BE USED FOR
+---------------------------
+- Tracking fintech valuation trends over time
+- Comparing India vs global fintech multiples
+- Identifying down rounds and recovery patterns
+- LinkedIn content creation (animated bar charts)
+- Investment analysis and market commentary
+- IPO readiness assessment
+
+9. SUGGESTED NEXT STEPS
+------------------------
+- Create quarterly snapshot CSV for Q1 2026 (current quarter)
+- Build LinkedIn animation HTML file (bar chart race)
+- Add public fintech companies (Paytm, PB Fintech, PayPal, etc.) with market cap data
+- Add revenue multiple calculations where both valuation and revenue are available
+- Push to GitHub for version control
+- Set up quarterly reminder workflow
